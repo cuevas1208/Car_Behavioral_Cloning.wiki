@@ -7,11 +7,7 @@
 <p>This is a convolution neural network with data augmentation. It clones successfully the behavior of a car to drive to drive around a track. The trained model is validated ins a simulation </p>
 
 <h2 id="architecture">Architecture</h2>
-<p>
-INPUT => CONV 5X5, MAXPOOL 3x3 => CONV 5X5, MAXPOOL 3x3 => CONV 5X5, MAXPOOL 3x3 => CONV 3X3, strides 2x2 => 
-         CONV 2X4, strides 2x4 => FC => Dense(384) => Dense(96) => Dense(50) => Dense(10) => Dense(1)
-</p>
-<p>I am using 5 convolution layers with filter size 5x5, 3x3, and 2x4. ELU activations after every layer. After the convolution layers I am using 2 hidden layers with dropout and a 43 output. 
+<p>Using 5 convolution layers with filter size 5x5, 3x3, and 2x4 (Similar to <a href="https://arxiv.org/pdf/1604.07316v1.pdf">NVIDIA model</a>). ELU(Exponential linear unit) activation layer after every layer. 
 </p>
 
 <table>
@@ -99,23 +95,26 @@ INPUT => CONV 5X5, MAXPOOL 3x3 => CONV 5X5, MAXPOOL 3x3 => CONV 5X5, MAXPOOL 3x3
   </tbody>
 </table>
 
-<h2 id="data-augmentation">Data augmentation</h2>
+Dataset
 
+<h2 Dataset</h2>
+<p> 
+The simulator will use the steering angles outs from the model to drive a car around a track. The simulator has a setting to record data to train the model. The data set consists of image data and steering angles to train a neural network and then use this model to drive the car autonomously around the track. To exclude the features that are invariant for the training model the images have been cropped to limit the view to the road
+</p>
+
+<h2 id="data-augmentation">Data augmentation</h2>
 <p> 
 Data  augmentation is  fundamentally  important  for improving the performance  of  the networks, it allows the network to learn the important features that are invariant  for  the  object  classes, rather  than  the artifact
-of the training images. We have explored many different ways of doing augmentation to artificially increase the size of the dataset. 
+of the training images. We have explored two different ways of doing augmentation to artificially increase the size of the dataset. 
 </p>
 
 <ul>
-  <li>Random rotations between -20 and 20 degrees.</li>
-  <li>Zoom factor increase of 1.3.</li>
+  <li>Rotate the image by 180° degrees on the horizontal axis</li>
   <li>Random Brightness factor</li>
-  <li>Shear</li>
-  <li>Translation</li>
 </ul>
 
 <p>
-Knowing that traffic signs can dramatically change brightness dues to times of the day, or weather, jittered was used to randomizing brightness tones.
+Knowing that roads can dramatically change brightness dues to times of the day, or weather, jittered was used to randomizing brightness tones.
 </p>
 
 <a href="https://ibb.co/kbiWbF"><img src="https://preview.ibb.co/eCe4wF/augment.png" alt="augment" border="0"></a><br /><br />
