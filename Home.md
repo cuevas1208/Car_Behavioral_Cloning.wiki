@@ -4,15 +4,17 @@
   <div class="entry">
 <p></p>
  
-<p>This is a convolution neural network with data augmentation. It successfully clones the behavior of a car to drive around a track. The trained model is validated in a simulation </p>
+<p>This is a convolution neural network with data augmentation that can successfully clone the behavior of a car to drive around a track. With the used of this model the car in the simulation can be driven autonomously around the track by executing python drive.py. The model was tested by running it through the simulator and ensuring that the vehicle could stay on the track.
+</p>
 
 <h2 id="Dataset">Dataset</h2>
 <p> 
-The data set consists of image data and steering angles to train a neural network and then uses this model to drive the car autonomously around the track. 
-
-To exclude the features that are invariant for the training model, the images have been cropped to limit the view to the road
+The data set consists of image data and steering angles to train a neural network and then uses this model to drive the car autonomously around the track. Training data was chosen to keep the vehicle driving on the road. I used a combination of center lane driving, recovering from the left and right sides of the road. The training data used to train this model was a combined set of the couple recorded successful driving laps and other datasets that emphasized handling the sharp curves. Data was split 20% for validation and 80% for training.  
 </p>
 
+<ul>
+<li>To exclude the features that are invariant for the training model, the images have been cropped to limit the view to the road</li>
+</ul>
 <table>
   <tbody>    
     <tr>
@@ -21,11 +23,29 @@ To exclude the features that are invariant for the training model, the images ha
     </tr>
   </tbody>
 </table>
-
-<h2 id="architecture">Architecture</h2>
-<p>Using 5 convolution layers with filter size 5x5, 3x3, and 2x4 (Similar to <a href="https://arxiv.org/pdf/1604.07316v1.pdf">NVIDIA model</a>). ELU(Exponential linear unit) activation layer after every layer. 
+<h2 id="data-augmentation">Data augmentation</h2>
+<p> 
+Data  augmentation is  fundamentally  important  for improving the performance  of  the networks, it allows the network to learn the important features that are invariant  for  the  object  classes, rather  than  the artifact
+of the training images. We have explored two different ways of doing augmentation to artificially increase the size of the dataset. 
 </p>
 
+<ul>
+  <li>Random Brightness factor. Knowing that roads can dramatically change brightness due to times of the day, or weather, jittered was used to randomize brightness tones.
+</li>
+  <li>Rotate the image by 180° degrees on the horizontal axis</li>
+<table>
+  <tbody>    
+    <tr>
+      <a href="https://imgbb.com/"><img src="https://image.ibb.co/jsnj1Q/image04.png" alt="image04" border="0"></a>
+      <a href="https://imgbb.com/"><img src="https://image.ibb.co/mfja85/image02.png" alt="image02" border="0"></a>
+    </tr>
+  </tbody>
+</table>
+</ul>
+
+<h2 id="architecture">Architecture</h2>
+<p>The overall strategy for developing the model architecture was to use a known architecture model as a base start and modifying it as required. The model is using 5 convolution layers with filter size 5x5, 3x3, and 2x4 (Similar to <a href="https://arxiv.org/pdf/1604.07316v1.pdf">NVIDIA model</a>). ELU(Exponential linear unit) activation layer after every layer are used to introduce non-linearity, and zero padding feature to control the spatial size of the output volumes and to smooth the training where neurons don’t fit neatly and symmetrically across the input. 
+</p>
 <table>
   <thead>
     <tr>
@@ -110,29 +130,24 @@ To exclude the features that are invariant for the training model, the images ha
     </tr>
   </tbody>
 </table>
-
-<h2 id="data-augmentation">Data augmentation</h2>
-<p> 
-Data  augmentation is  fundamentally  important  for improving the performance  of  the networks, it allows the network to learn the important features that are invariant  for  the  object  classes, rather  than  the artifact
-of the training images. We have explored two different ways of doing augmentation to artificially increase the size of the dataset. 
+<p>
+The model used an adam optimizer, so the learning rate was not tuned manually (model.py)
 </p>
 
-<ul>
-  <li>Random Brightness factor. Knowing that roads can dramatically change brightness due to times of the day, or weather, jittered was used to randomize brightness tones.
-</li>
-  <li>Rotate the image by 180° degrees on the horizontal axis</li>
-<table>
-  <tbody>    
-    <tr>
-      <a href="https://imgbb.com/"><img src="https://image.ibb.co/jsnj1Q/image04.png" alt="image04" border="0"></a>
-      <a href="https://imgbb.com/"><img src="https://image.ibb.co/mfja85/image02.png" alt="image02" border="0"></a>
-    </tr>
-  </tbody>
-</table>
+<h2 id="overfitting">Overfitting</h2>
+<p>
+To reduce overfitting in the model, the model contains dropout layers in order, and Max Polling Layers periodically inserted an in-between successive Conv layers. Polling Layer used has filters of size 2x2 applied with a stride of 2 down-sample every depth slice, discarding 75% of the activation. (model.py)
+</p>
 
-</ul>
+<h2 id="challenges">Challenges</h2>
+<p>
+There were two spots where the vehicle fell off the track. One of the spots was the curve with dirt on the side and the other spot was at a sharp curve.
+
+To improve the driving behavior in the dirt curve, I recorded more data from the dirt curve and in combination with the data already being used, I was able to pass that part. To resolve the second issue, I increased the offset for the side images to 2.8 and incorporate it to my training data as a set of horizontal flipped side images with their corresponding inverse label. I noticed that a small offset to the side images were causing the car to get too close to the sides on sharp curves; causing the car to get off the road.
+</p>
 
 
+<h2 id="references">References</h2>
 <ul>
   <li>Stanford.edu, “CS231 Convolutional Neural Networks”, <a href="http://cs231n.github.io/convolutional-networks/">link</a></li>
   <li>Karen Simonyan, Andrew Zisserman, “Very Deep Convolutional Networks for Large-Scale Image Recognition”, <a href="http://arxiv.org/abs/1409.1556">link</a></li>
