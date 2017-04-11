@@ -3,8 +3,24 @@
   </h1>
   <div class="entry">
 <p></p>
+ 
+<p>This is a convolution neural network with data augmentation. It successfully clones the behavior of a car to drive around a track. The trained model is validated in a simulation </p>
 
-<p>This is a convolution neural network with data augmentation. It clones successfully the behavior of a car to drive to drive around a track. The trained model is validated ins a simulation </p>
+<h2 id="Dataset">Dataset</h2>
+<p> 
+The data set consists of image data and steering angles to train a neural network and then uses this model to drive the car autonomously around the track. 
+
+To exclude the features that are invariant for the training model, the images have been cropped to limit the view to the road
+</p>
+
+<table>
+  <tbody>    
+    <tr>
+      <a href="https://imgbb.com/"><img src="https://image.ibb.co/kDUWgQ/image03.png" alt="image03" border="0"></a>
+      <a href="https://imgbb.com/"><img src="https://image.ibb.co/mARivk/image00.png" alt="image00" border="0"></a>
+    </tr>
+  </tbody>
+</table>
 
 <h2 id="architecture">Architecture</h2>
 <p>Using 5 convolution layers with filter size 5x5, 3x3, and 2x4 (Similar to <a href="https://arxiv.org/pdf/1604.07316v1.pdf">NVIDIA model</a>). ELU(Exponential linear unit) activation layer after every layer. 
@@ -95,13 +111,6 @@
   </tbody>
 </table>
 
-Dataset
-
-<h2 Dataset</h2>
-<p> 
-The simulator will use the steering angles outs from the model to drive a car around a track. The simulator has a setting to record data to train the model. The data set consists of image data and steering angles to train a neural network and then use this model to drive the car autonomously around the track. To exclude the features that are invariant for the training model the images have been cropped to limit the view to the road
-</p>
-
 <h2 id="data-augmentation">Data augmentation</h2>
 <p> 
 Data  augmentation is  fundamentally  important  for improving the performance  of  the networks, it allows the network to learn the important features that are invariant  for  the  object  classes, rather  than  the artifact
@@ -109,15 +118,20 @@ of the training images. We have explored two different ways of doing augmentatio
 </p>
 
 <ul>
+  <li>Random Brightness factor. Knowing that roads can dramatically change brightness due to times of the day, or weather, jittered was used to randomize brightness tones.
+</li>
   <li>Rotate the image by 180° degrees on the horizontal axis</li>
-  <li>Random Brightness factor</li>
+<table>
+  <tbody>    
+    <tr>
+      <a href="https://imgbb.com/"><img src="https://image.ibb.co/jsnj1Q/image04.png" alt="image04" border="0"></a>
+      <a href="https://imgbb.com/"><img src="https://image.ibb.co/mfja85/image02.png" alt="image02" border="0"></a>
+    </tr>
+  </tbody>
+</table>
+
 </ul>
 
-<p>
-Knowing that roads can dramatically change brightness dues to times of the day, or weather, jittered was used to randomizing brightness tones.
-</p>
-
-<a href="https://ibb.co/kbiWbF"><img src="https://preview.ibb.co/eCe4wF/augment.png" alt="augment" border="0"></a><br /><br />
 
 <ul>
   <li>Stanford.edu, “CS231 Convolutional Neural Networks”, <a href="http://cs231n.github.io/convolutional-networks/">link</a></li>
