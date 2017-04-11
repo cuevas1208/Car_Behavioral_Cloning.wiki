@@ -44,7 +44,7 @@ of the training images. We have explored two different ways of doing augmentatio
 </ul>
 
 <h2 id="architecture">Architecture</h2>
-<p>The overall strategy for developing the model architecture was to use a known architecture model as a base start and modifying it as required. The model is using 5 convolution layers with filter size 5x5, 3x3, and 2x4 (Similar to <a href="https://arxiv.org/pdf/1604.07316v1.pdf">NVIDIA model</a>). ELU(Exponential linear unit) activation layer after every layer are used to introduce non-linearity, and zero padding feature to control the spatial size of the output volumes and to smooth the training where neurons don’t fit neatly and symmetrically across the input. 
+<p>The overall strategy for developing the model architecture was to use a known architecture model as a base start and modifying it as required. The model is using 5 convolution layers with filter size 5x5, 3x3, and 2x4 (Similar to <a href="https://arxiv.org/pdf/1604.07316v1.pdf">NVIDIA model</a>). One normalization layer, ELU(Exponential linear unit) activation layer after every layer are used to introduce non-linearity, and zero padding feature to control the spatial size of the output volumes and to smooth the training where neurons don’t fit neatly and symmetrically across the input. 
 </p>
 <table>
   <thead>
