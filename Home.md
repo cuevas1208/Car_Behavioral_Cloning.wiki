@@ -7,6 +7,8 @@
 <p>This is a convolution neural network with data augmentation that can successfully clone the behavior of a car to drive around a track. With the used of this model the car in the simulation can be driven autonomously around the track by executing python drive.py. The model was tested by running it through the simulator and ensuring that the vehicle could stay on the track.
 </p>
 
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/drbm7OHORUE/0.jpg)](https://www.youtube.com/watch?v=drbm7OHORUE)
+
 <h2 id="Dataset">Dataset</h2>
 <p> 
 The data set consists of image data and steering angles to train a neural network and then uses this model to drive the car autonomously around the track. Training data was chosen to keep the vehicle driving on the road. I used a combination of center lane driving, recovering from the left and right sides of the road. The training data used to train this model was a combined set of the couple recorded successful driving laps and other datasets that emphasized handling the sharp curves. Data was split 20% for validation and 80% for training.  
