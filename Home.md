@@ -46,7 +46,13 @@ of the training images. We have explored two different ways of doing augmentatio
 </ul>
 
 <h2 id="architecture">Architecture</h2>
-<p>The overall strategy for developing the model architecture was to use a known architecture model as a base start and modifying it as required. The model is using 5 convolution layers with filter size 5x5, 3x3, and 2x4 (Similar to <a href="https://arxiv.org/pdf/1604.07316v1.pdf">NVIDIA model</a>). One normalization layer, ELU(Exponential linear unit) activation layer after every layer are used to introduce non-linearity, and zero padding feature to control the spatial size of the output volumes and to smooth the training where neurons don’t fit neatly and symmetrically across the input. 
+<p>The overall strategy for developing the model architecture was to use a known architecture model as a base start and modifying it as required. 
+
+The one of the models I tried was NVIDIA's model <a href="https://arxiv.org/pdf/1604.07316v1.pdf">"End to End Learning for Self-Driving Cars"</a> 5 convolution layers with filter size 5x5, 3x3, and 2x4, but the result were not very good. 
+On the other hand, I used end GoogleNet stem (the first part of the architecture, with some twists) and I was able to have very good results with that one. With this architecture, the car can complete multiple laps around the track with no issues. The model has one normalization layer, ELU(Exponential linear unit) activation layer after every layer are used to introduce non-linearity, and zero padding feature to control the spatial size of the output volumes and to smooth the training where neurons don’t fit neatly and symmetrically across the input. Training time is about 94s per epoch, and the validation loss 0.0117.
+
+33240/33240 [==============================] - 94s - loss: 0.0104 - val_loss: 0.0117
+
 </p>
 <table>
   <thead>
@@ -62,67 +68,61 @@ of the training images. We have explored two different ways of doing augmentatio
       <td style="text-align: center">Input</td>
       <td style="text-align: center">1</td>
       <td style="text-align: center">-</td>
-      <td style="text-align: center">66, 320, 3</td>
-    </tr>
-    <tr>
-      <td style="text-align: center">Convolution</td>
-      <td style="text-align: center">24</td>
-      <td style="text-align: center">5x5</td>
-      <td style="text-align: center">30, 79, 24</td>
-    </tr>
-    <tr>
-      <td style="text-align: center">Convolution</td>
-      <td style="text-align: center">36</td>
-      <td style="text-align: center">5x5</td>
-      <td style="text-align: center">24, 38, 36</td>
-    </tr>
-    <tr>
-      <td style="text-align: center">Convolution</td>
-      <td style="text-align: center">48</td>
-      <td style="text-align: center">5x5</td>
-      <td style="text-align: center">9, 17,  48</td>
+      <td style="text-align: center">75, 320, 3</td>
     </tr>
     <tr>
       <td style="text-align: center">Convolution</td>
       <td style="text-align: center">64</td>
-      <td style="text-align: center">3x3</td>
-      <td style="text-align: center">4, 8, 64</td>
+      <td style="text-align: center">7x7</td>
+      <td style="text-align: center">-</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">MaxPooling</td>
+      <td style="text-align: center">64</td>
+      <td style="text-align: center">2X2</td>
+      <td style="text-align: center">19, 80, 64</td>
     </tr>
     <tr>
       <td style="text-align: center">Convolution</td>
-      <td style="text-align: center">128</td>
-      <td style="text-align: center">2x4</td>
-      <td style="text-align: center">2, 3, 128</td>
-    </tr>
-    <tr>
-      <td style="text-align: center">Fully connected</td>
-      <td style="text-align: center">768</td>
+      <td style="text-align: center">64</td>
+      <td style="text-align: center">1x1</td>
       <td style="text-align: center">-</td>
-      <td style="text-align: center">768</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">Convolution</td>
+      <td style="text-align: center">193</td>
+      <td style="text-align: center">3x3</td>
+      <td style="text-align: center">-</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">MaxPooling</td>
+      <td style="text-align: center">193</td>
+      <td style="text-align: center">2x2</td>
+      <td style="text-align: center">4, 10, 193</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">AveragePooling</td>
+      <td style="text-align: center">193</td>
+      <td style="text-align: center">2x2</td>
+      <td style="text-align: center">2, 5, 193</td>
+    </tr>
+    <tr>
+      <td style="text-align: center">Flatten</td>
+      <td style="text-align: center">-</td>
+      <td style="text-align: center">-</td>
+      <td style="text-align: center">1930</td>
     </tr>
     <tr>
       <td style="text-align: center">Dense</td>
-      <td style="text-align: center">384</td>
+      <td style="text-align: center">1500</td>
       <td style="text-align: center">Dropout 0.2</td>
-      <td style="text-align: center">384</td>
+      <td style="text-align: center">1500</td>
     </tr>
     <tr>
       <td style="text-align: center">Dense</td>
-      <td style="text-align: center">96</td>
+      <td style="text-align: center">500</td>
       <td style="text-align: center">Dropout 0.2</td>
-      <td style="text-align: center">96</td>
-    </tr>
-    <tr>
-      <td style="text-align: center">Dense</td>
-      <td style="text-align: center">50</td>
-      <td style="text-align: center">Dropout 0.2</td>
-      <td style="text-align: center">50</td>
-    </tr>
-    <tr>
-      <td style="text-align: center">Dense</td>
-      <td style="text-align: center">10</td>
-      <td style="text-align: center">Dropout 0.5</td>
-      <td style="text-align: center">10</td>
+      <td style="text-align: center">500</td>
     </tr>
     <tr>
       <td style="text-align: center">Dense</td>
