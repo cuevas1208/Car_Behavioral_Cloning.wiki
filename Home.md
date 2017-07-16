@@ -45,10 +45,23 @@ of the training images. We have explored two different ways of doing augmentatio
 </table>
 </ul>
 
+<h2 id="Optimization">Optimization</h2>
+<p>Adam Optimization algorithm: I used the Adam optimization algorithm, which is an extension to stochastic gradient descent except for Stochastic gradient descent maintains a single learning rate (termed alpha) for all weight updates and the learning rate does not change during training.</p>
+
+<a href="https://arxiv.org/abs/1412.6980">Adam embraces the benefits of both AdaGrad and RMSProp:</a>
+* Straightforward to implement.
+* Computationally efficient.
+* Little memory requirements.
+* Invariant to diagonal rescale of the gradients.
+* Well suited for problems that are large in terms of data and/or parameters.
+* Appropriate for non-stationary objectives.
+* Appropriate for problems with very noisy/or sparse gradients.
+* Hyper-parameters have intuitive interpretation and typically require little tuning.
+
 <h2 id="architecture">Architecture</h2>
 <p>The overall strategy for developing the model architecture was to use a known architecture model as a base start and modifying it as required. 
 
-The one of the models I tried was NVIDIA's model <a href="https://arxiv.org/pdf/1604.07316v1.pdf">"End to End Learning for Self-Driving Cars"</a> 5 convolution layers with filter size 5x5, 3x3, and 2x4, but the result were not very good. 
+One of the models I tried was NVIDIA's model <a href="https://arxiv.org/pdf/1604.07316v1.pdf">"End to End Learning for Self-Driving Cars"</a> 5 convolution layers with filter size 5x5, 3x3, and 2x4, but the result were not very good. 
 On the other hand, I used end GoogleNet stem (the first part of the architecture, with some twists) and I was able to have very good results with that one. With this architecture, the car can complete multiple laps around the track with no issues. The model has one normalization layer, ELU(Exponential linear unit) activation layer after every layer are used to introduce non-linearity, and zero padding feature to control the spatial size of the output volumes and to smooth the training where neurons don’t fit neatly and symmetrically across the input. Training time is about 94s per epoch, and the validation loss 0.0117.
 
 33240/33240 [==============================] - 94s - loss: 0.0104 - val_loss: 0.0117
@@ -160,6 +173,8 @@ To improve the driving behavior in the dirt curve, I recorded more data from the
   <li>(4) Ren Wu, Shengen Yan, Hi Shan, Qingqing Dang, Gang Sun, “Deep Image: Scaling up Image Recognition”, <a href="http://arxiv.org/vc/arxiv/papers/1501/1501.02876v1.pdf">link</a></li>
   <li>(5) Djork-Arne Clevert, Thomas Unterthiner & Sepp Hochreiter, “Fast and Accurate Deep Network Learning by Exponential Linear Units (ELUs)”, <a href="https://arxiv.org/pdf/1511.07289.pdf">link</a></li>
   <li>(6) Geoffrey E. Hinton, Ilya Sutskever & Alex Krizhevsky, “ImageNet Classification with Deep Convolutional Neural Networks”, <a href="http://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks">link</a></li>
+  <li>(6) Adam: A Method for Stochastic Optimization, <a href="https://arxiv.org/abs/1412.6980">link</a></li>
+
 </ul>
 
   </div>
