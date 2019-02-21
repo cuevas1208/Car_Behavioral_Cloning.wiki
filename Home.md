@@ -4,7 +4,7 @@
   <div class="entry">
 <p></p>
  
-<p>This is a convolution neural network with data augmentation that can successfully clone the behavior of a car to drive around a track. With the used of this model the car in the simulation can be driven autonomously around the track by executing python drive.py. The model was tested by running it through the simulator and ensuring that the vehicle could stay on the track.
+<p>This is a convolution neural network with data augmentation that can successfully clone the behavior of a car to drive around a track. With the used of this model, the car in the simulation can be driven autonomously around the track by executing python drive.py. The model was tested by running it through the simulator and ensuring that the vehicle could stay on the track.
 </p>
 
 [![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/drbm7OHORUE/0.jpg)](https://www.youtube.com/watch?v=drbm7OHORUE)
@@ -61,7 +61,7 @@ of the training images. We have explored two different ways of doing augmentatio
 <h2 id="architecture">Architecture</h2>
 <p>The overall strategy for developing the model architecture was to use a known architecture model as a base start and modifying it as required. 
 
-One of the models I tried was NVIDIA's model <a href="https://arxiv.org/pdf/1604.07316v1.pdf">"End to End Learning for Self-Driving Cars"</a> 5 convolution layers with filter size 5x5, 3x3, and 2x4, but the result were not very good. 
+One of the models I tried was NVIDIA's model <a href="https://arxiv.org/pdf/1604.07316v1.pdf">"End to End Learning for Self-Driving Cars"</a> 5 convolution layers with filter size 5x5, 3x3, and 2x4, but the result was not very good. 
 On the other hand, I used end GoogleNet stem (the first part of the architecture, with some twists) and I was able to have very good results with that one. With this architecture, the car can complete multiple laps around the track with no issues. The model has one normalization layer, ELU(Exponential linear unit) activation layer after every layer are used to introduce non-linearity, and zero padding feature to control the spatial size of the output volumes and to smooth the training where neurons don’t fit neatly and symmetrically across the input. Training time is about 94s per epoch, and the validation loss 0.0117.
 
 33240/33240 [==============================] - 94s - loss: 0.0104 - val_loss: 0.0117
@@ -151,17 +151,17 @@ The model used an adam optimizer, so the learning rate was not tuned manually (m
 
 <h2 id="overfitting">Overfitting</h2>
 <p>
-To reduce overfitting in the model, the model contains two dropout layers in the first two fully-connected layers and Max Polling Layers periodically inserted an in-between successive Conv layers. Polling Layer used has filters of size 2x2 applied with a stride of 2 down-sample every depth slice, discarding 75% of the activation. Without dropout, the network ex-hibits substantial overfitting. Dropout roughly doubles the number of iterations required to converge.(model.py)
+To reduce overfitting, the model contains two dropout layers in the first two fully-connected layers. Polling Layer used has filters of size 2x2 applied with a stride of 2 down-sample every depth slice, discarding 75% of the activation. Without dropout, the network exhibits substantial overfitting. Dropout roughly doubles the number of iterations required to converge.(model.py)
 </p>
 <p>
-Dropout technique consists of setting to zero the output of each hidden neuron with probability 0.2. The neurons which are “dropped out” in this way do not contribute to the forward pass and do not participate in back-propagation. So every time an input is presented, the neural network samples a different architecture,but all these architectures share weights. This technique reduces complex co-adaptations of neurons, since a neuron cannot rely on the presence of particular other neurons.  It is, therefore, forced to learn more robust features that are useful in conjunction with many different random subsets of the other neurons.<a href="http://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks">(6)</a>
+Dropout technique consists of setting to zero the output of each hidden neuron with probability 0.2. The neurons which are “dropped out” in this way do not contribute to the forward pass and do not participate in back-propagation. So every time an input is presented, the neural network samples a different architecture, but all these architectures share weights. This technique reduces complex co-adaptations of neurons since a neuron cannot rely on the presence of particular other neurons.  It is, therefore, forced to learn more robust features that are useful in conjunction with many different random subsets of the other neurons.<a href="http://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks">(6)</a>
 </p>
 
 <h2 id="challenges">Challenges</h2>
 <p>
 There were two spots where the vehicle fell off the track. One of the spots was the curve with dirt on the side and the other spot was at a sharp curve.
 
-To improve the driving behavior in the dirt curve, I recorded more data from the dirt curve and in combination with the data already being used, I was able to pass that part. To resolve the second issue, I increased the offset for the side images to 2.8 and incorporate it to my training data as a set of horizontal flipped side images with their corresponding inverse label. I noticed that a small offset to the side images were causing the car to get too close to the sides on sharp curves; causing the car to get off the road.
+To improve the driving behavior in the dirt curve, I recorded more data from the dirt curve and in combination with the data already being used, I was able to pass that part. To resolve the second issue, I increased the offset for the side images to 2.8 and incorporate it to my training data as a set of horizontal flipped side images with their corresponding inverse label. I noticed that a small offset to the side images was causing the car to get too close to the sides on sharp curves; causing the car to get off the road.
 </p>
 
 
