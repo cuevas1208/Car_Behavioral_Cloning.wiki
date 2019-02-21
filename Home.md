@@ -1,5 +1,5 @@
 <body>
-  <h1>Using Keras CNN to clone driving behavior
+  <h1>Using CNN to clone driving behavior, Keras implementation 
   </h1>
   <div class="entry">
 <p></p>
@@ -11,7 +11,9 @@
 
 <h2 id="Dataset">Dataset</h2>
 <p> 
-The data set consists of image data and steering angles to train a neural network and then uses this model to drive the car autonomously around the track. Training data was chosen to keep the vehicle driving on the road. I used a combination of center lane driving, recovering from the left and right sides of the road. The training data used to train this model was a combined set of the couple recorded successful driving laps and other datasets that emphasized handling the sharp curves. Data was split 20% for validation and 80% for training.  
+The data set is a combination of images(center, left and right) and steering angles collected from successful driving laps around the track. This dataset is used to train a neural network to drive the car autonomously around the track. 
+The image set is a combination of center lane driving from the left and right sides of the road.
+Data was split 20% for validation and 80% for training.  
 </p>
 
 <ul>
@@ -28,7 +30,7 @@ The data set consists of image data and steering angles to train a neural networ
 <h2 id="data-augmentation">Data augmentation</h2>
 <p> 
 Data  augmentation is  fundamentally  important  for improving the performance  of  the networks, it allows the network to learn the important features that are invariant  for  the  object  classes, rather  than  the artifact
-of the training images. We have explored two different ways of doing augmentation to artificially increase the size of the dataset. 
+of the training images. Two main augmentation techniques are use to artificially increase the size of the dataset. 
 </p>
 
 <ul>
@@ -49,14 +51,13 @@ of the training images. We have explored two different ways of doing augmentatio
 <p>Adam Optimization algorithm: I used the Adam optimization algorithm, which is an extension to stochastic gradient descent except for Stochastic gradient descent maintains a single learning rate (termed alpha) for all weight updates and the learning rate does not change during training.</p>
 
 <a href="https://arxiv.org/abs/1412.6980">Adam embraces the benefits of both AdaGrad and RMSProp:</a>
-* Straightforward to implement.
 * Computationally efficient.
 * Little memory requirements.
 * Invariant to diagonal rescale of the gradients.
-* Well suited for problems that are large in terms of data and/or parameters.
+* Well suited for problems with large data.
 * Appropriate for non-stationary objectives.
-* Appropriate for problems with very noisy/or sparse gradients.
-* Hyper-parameters have intuitive interpretation and typically require little tuning.
+* Appropriate for noisy/or sparse gradients.
+* Hyper-parameters typically require little tuning.
 
 <h2 id="architecture">Architecture</h2>
 <p>The overall strategy for developing the model architecture was to use a known architecture model as a base start and modifying it as required. 
