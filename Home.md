@@ -65,9 +65,9 @@ of the training images. Two main augmentation techniques are use to artificially
 <h2 id="architecture">Architecture</h2>
 <p>The overall strategy for developing the model architecture was to use a known architecture model as a base start and modifying it as required. 
 
-One of the models I tried was NVIDIA's model <a href="https://arxiv.org/pdf/1604.07316v1.pdf">"End to End Learning for Self-Driving Cars"</a> 5 convolution layers with filter size 5x5, 3x3, and 2x4, but the result was not very good. 
-On the other hand, I used end GoogleNet stem (the first part of the architecture, with some twists) and I was able to have very good results with that one. With this architecture, the car can complete multiple laps around the track with no issues. The model has one normalization layer, ELU(Exponential linear unit) activation layer after every layer are used to introduce non-linearity, and zero padding feature to control the spatial size of the output volumes and to smooth the training where neurons don’t fit neatly and symmetrically across the input. Training time is about 94s per epoch, and the validation loss 0.0117.
+One of the models I tried was NVIDIA's model <a href="https://arxiv.org/pdf/1604.07316v1.pdf">"End to End Learning for Self-Driving Cars"</a> 5 convolution layers with filter size 5x5, 3x3, and 2x4. I as well used GoogleNet stem (the first 5 layers the architecture). In comparison, I got better results with GoogleNet. With this architecture, the car simulation completed multiple laps around the track. 
 
+The model has one normalization layer, ELU(Exponential linear unit) activation layer is used to introduce non-linearity. Training time is about 94s per epoch, and the validation loss 0.0117.
 33240/33240 [==============================] - 94s - loss: 0.0104 - val_loss: 0.0117
 
 </p>
