@@ -4,7 +4,10 @@
   <div class="entry">
 <p></p>
  
-<p>This is a convolution neural network with data augmentation that can successfully clone the behavior of a car to drive around a track. With the used of this model, the car in the simulation can be driven autonomously around the track by executing python drive.py. The model was tested by running it through the simulator and ensuring that the vehicle could stay on the track.
+<p>
+This project is based on NVIDIA's research paper <a href="https://arxiv.org/pdf/1604.07316v1.pdf">"End to End Learning for Self-Driving Cars"</a>. 
+
+This is a convolution neural network with data augmentation that can successfully clone the behavior of a car to drive around a track. With the used of this model, the car in the simulation can be driven autonomously around the track by executing python drive.py. The model was tested by running it through the simulator and ensuring that the vehicle could stay on the track.
 </p>
 
 [![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/drbm7OHORUE/0.jpg)](https://www.youtube.com/watch?v=drbm7OHORUE)
