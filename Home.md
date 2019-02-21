@@ -166,6 +166,17 @@ To improve the driving behavior in the dirt curve, I recorded more data from the
 To resolve the sharp corner issue, I increased the offset for the side images to 2.8 and incorporate and horizontally flipped augmentation with their corresponding inverse labels. 
 </p>
 
+<h2 id="overfitting">Future Implementations</h2>
+<p>
+Adding artificial shifts to teach the network how to recover from a poor position or orientation
+</p>
+<p>
+Pretrain and more resent DNN arquitecture.  
+</p>
+<p>
+Temporal sequence neural net to keep track of previews results like RNN
+</p>
+
 <h2 id="references">References</h2>
 <ul>
   <li>(1) Stanford.edu, “CS231 Convolutional Neural Networks”, <a href="http://cs231n.github.io/convolutional-networks/">link</a></li>
