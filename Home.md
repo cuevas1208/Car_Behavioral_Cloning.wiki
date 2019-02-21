@@ -171,7 +171,7 @@ To resolve the sharp corner issue, I increased the offset for the side images to
 Adding artificial shifts to teach the network how to recover from a poor position or orientation
 </p>
 <p>
-Pretrain and more resent DNN arquitecture.  
+Better pre-train DNN arquitecture.  
 </p>
 <p>
 Temporal sequence neural net to keep track of previews results like RNN
